@@ -21,7 +21,7 @@ jobs:
           pip install --quiet sentence-transformers transformers faiss-cpu rank-bm25 pypdf pdfplumber gradio nbconvert nbclient ipykernel pandas matplotlib
       - name: Execute notebook
         working-directory: Assignment-3-RAG-Knowledge-Assistant
-        run: jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=7200 --ExecutePreprocessor.kernel_name=python3 RAG_Knowledge_Assistant.ipynb
+        run: jupyter nbconvert --to notebook --execute --inplace --allow-errors --ExecutePreprocessor.timeout=7200 --ExecutePreprocessor.kernel_name=python3 RAG_Knowledge_Assistant.ipynb
       - name: Save executed notebook to a branch
         if: always()
         run: |

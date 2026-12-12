@@ -612,7 +612,7 @@ OUTPUT — JSON only:
 }
 </code></pre>
 <h3>Test with synthetic data</h3>
-<pre><code class="language-text">&lt;account_context&gt;Customer since 2021; home city Bengaluru; typical transactions ₹500–₹3,000.&lt;/account_context&gt;
+<pre><code class="language-text">&lt;account_context&gt;Customer since 2021; home city Bengaluru; typical transactions ₹500–₹3,000; known devices: D1, D2.&lt;/account_context&gt;
 &lt;transactions&gt;
 T1 | 2026-11-02 02:11 | ₹49     | ShopElectro    | electronics | online | online    | D9 | declined
 T2 | 2026-11-02 02:12 | ₹51     | ShopElectro    | electronics | online | online    | D9 | declined
@@ -1635,7 +1635,7 @@ FAIL if any claim is unsupported and not labelled as a hypothesis, or if any num
 
 <!--claude-mermaid-runtime-begin:4550-->
 <style>.mermaid-diagram{margin-block:4px}.mermaid-diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}</style>
-<script src="/_runtime/mermaid-11.16.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.16.1/dist/mermaid.min.js"></script>
 <script>(function(){
 if(typeof mermaid==='undefined')return;
 var atLoad=mermaid.startOnLoad;

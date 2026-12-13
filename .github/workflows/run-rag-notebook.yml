@@ -19,7 +19,11 @@ jobs:
         run: |
           pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
           pip install --quiet sentence-transformers transformers faiss-cpu rank-bm25 pypdf pdfplumber gradio nbconvert nbclient ipykernel pandas matplotlib
+      - name: Prompt test
+        working-directory: Assignment-3-RAG-Knowledge-Assistant
+        run: python ../.github/prompt_test.py
       - name: Execute notebook
+        if: false
         working-directory: Assignment-3-RAG-Knowledge-Assistant
         run: jupyter nbconvert --to notebook --execute --inplace --allow-errors --ExecutePreprocessor.timeout=7200 --ExecutePreprocessor.kernel_name=python3 RAG_Knowledge_Assistant.ipynb
       - name: Save executed notebook to a branch
@@ -28,6 +32,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b rag-notebook-run
-          git add Assignment-3-RAG-Knowledge-Assistant/RAG_Knowledge_Assistant.ipynb
+          git add -f Assignment-3-RAG-Knowledge-Assistant/RAG_Knowledge_Assistant.ipynb Assignment-3-RAG-Knowledge-Assistant/prompt_test_results.json || true
           git commit -m "Executed RAG notebook" || true
           git push --force origin rag-notebook-run
